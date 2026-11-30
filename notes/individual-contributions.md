@@ -7,5 +7,5 @@ Running record of each member's contributions, including which analysis and repo
 | Ahsan | Tasks (iii) and (iv): LLM experiment and comparison with the original models. | Prepared eligible pairs, a proposed sample of 70 pairs, a fixed prompt, a blank answer sheet and neutral image filenames. Added scoring functions and checked the metrics using a small artificial example, with ChatGPT assistance. The LLM experiment and model comparison have not yet been run (13 November 2026). |
 | Anjanpreet | | |
 | Matas      | | |
-| Ozair      | | |
+| Ozair |Task (ii), ROC/AUC: ROC curves, AUCs with confidence intervals, left vs right comparison; shared pair_auc() function.|Set up the project in Posit Cloud. Wrote pair_auc() with Claude's assistance, and tested it on the mock pairs (AUC 0.985 left, 0.989 right); opened pull request #2 for review, as pair_auc.R is a shared file (29 Nov 2026). |
 | Reece      | | |

@@ -6,3 +6,5 @@ Running log of AI use: which tools we used and what for. The AI Use Statement fo
 |------|--------|------|----------------------|
 | 9 Nov 2026 | Reece | Claude (Claude Code) | Planning: dividing the tasks, repository layout, drafting the project plan, meeting record and decision notes, and mock data code. |
 | 13 Nov 2026 | Ahsan | ChatGPT | Substantial assistance writing R code for pair selection, sampling, image preparation and performance scoring; understanding methods; drafting the LLM prompt and project notes and navigating RStudio and GitHub. |
+| 27 Nov 2026 | Ozair | Claude | Substantial help: explaining methods for my ROC/AUC role (pROC, partial AUC, bootstrap), an initial draft of my progress report entry, and setting up the project in Posit Cloud. |
+| 29 Nov 2026 | Ozair | Claude | Substantial help: writing pair_auc(), and setting up Git, a GitHub token and a pull request. |
