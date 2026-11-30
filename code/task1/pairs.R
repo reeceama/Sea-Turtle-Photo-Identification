@@ -35,7 +35,7 @@ pair_sims <- function(features) {
     img2 = basename(as.character(features$path[index[, 2]])),
     id1 = id1,
     id2 = id2,
-    same = id1 == id2,
+    same = as.integer(id1 == id2),
     sim = sim
   )
 }
