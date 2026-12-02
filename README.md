@@ -12,7 +12,6 @@ Building and comparing classification models for sea turtle photo-identification
 - `code/taskN/`: one folder per task, with one file per person; messy is fine
   - `task1/pairs.R` · `task1/similarity.R` · `task2/pair_auc.R` · `task2/roc_auc.R` · `task2/thresholds.R` · `task3/llm.R` · `task4/llm_comparison.R` · `task5/pca.R` · `task5/pca_pairs.R`
 - `outputs/taskN/`: that task's plots as `.png` and tables as `.csv` (e.g. `roc_curves.png`); for task 3, also the LLM prompt, the sampled pairs and the LLM's answers
-- `code/mock/mock_pairs.R`: **mock data for testing code only; never use it in final results**
 - `code/results_table.R`: the combined results table across tasks 2, 4 and 5
 - `code/analysis.R`: the shared final code, combining the best work from each task
 - `notes/individual-contributions.md`: your contributions, updated as you go
@@ -30,7 +29,7 @@ Building and comparing classification models for sea turtle photo-identification
 ## Every time you work
 
 1. **Pull first.** Open the project, go to the **Git** tab (top-right panel) and click the blue **Pull** arrow. This gets everyone else's latest changes before you start.
-2. **Work in your own file.** Open your file in `code/taskN/` and try things out. Only edit your own files. It can be messy, and nothing in it gets deleted. Save any plots or tables you want to keep to `outputs/taskN/`, including ones we don't end up using. Until the real pairs are ready, test your code with `source("code/mock/mock_pairs.R")`.
+2. **Work in your own file.** Open your file in `code/taskN/` and try things out. Only edit your own files. It can be messy, and nothing in it gets deleted. Save any plots or tables you want to keep to `outputs/taskN/`, including ones we don't end up using.
 3. **Add good work to the final file.** When something works, click **Pull** again, then copy the clean version into the section for your task in `code/analysis.R`. Run it once in the final file to check it works there too.
 4. **Update the notes.** Add what you did to your row in `notes/individual-contributions.md`. If you made an analytical choice (e.g. a threshold or the number of principal components), add an entry to `notes/decision-notes.md` saying what you decided, why, and what else you considered. If you used AI, add it to `notes/ai-use-log.md`.
 5. **Commit and push.** In the Git tab:
@@ -75,6 +74,5 @@ Your own task files don't need one; commit and push them as normal.
 ## Rules
 
 - Never delete code or outputs, even ones we don't end up using; rough work stays in your own file.
-- Mock data never goes into `code/analysis.R`, the figures or the report.
 - Keep your row in `notes/individual-contributions.md` accurate and up to date.
 - Use relative file paths only (load data with `source("code/setup.R")`), so the code runs on everyone's computer.
