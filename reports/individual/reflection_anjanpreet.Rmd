@@ -11,16 +11,16 @@ geometry: margin=2cm
 
 # Your contribution
 
-<!-- Your contribution and role in the group. What was particularly effective, and what would you do differently? -->
+My contribution in the project was Task 2b, which involved investigating classification thresholds and evaluating the performance of the threshold classifier. I wrote R code to calculate performance metrics so that I could compare performances at different threshold values initially by using mock data before applying the analysis to the real image pairs. Then I compared the results for left-facing and right-facing images and added the findings to the group report. If I had to change something for next time, I would start to document my work earlier on so that its easier for it to be integrated with everyone else's work.
 
 # Learning
 
-<!-- What you learned: technical knowledge, machine learning methods, data analysis skills, or working as a group. -->
+This task improved my understanding of classification methods and how their performance can be evaluated. In particular, I learned more about the relationship between sensitivity and specificity and finding the best trade off between them to match your goals. For example,having a higher threshold means a higher specificity which decreases false positives but in turn increase false negatives an vice-versa. I also learned why accuracy can actually be misleading and shouldn't be the only performance metric to look at especially when a data-set is imbalanced.This was the case here as our data contained considerably more non-matching pairs than matching pairs. In terms of technical skills, I developed my R coding skills in particular to analyse data, calculate metrics and produce graphs. I also gained experience using GitHub branches, commits and pull requests to contribute to a shared group project.
 
 # Challenges
 
-<!-- The main challenges for you and/or the group, and how you approached and overcame them. -->
+One of the main challenges for me individually was understanding how the existing project code generated and supplied the image pairs, and making sure I used the real pairs rather than relying on mock data for my final results. Interpreting the different performance metrics and choosing an appropriate threshold as there was no absolute right threshold to pick  was another challenge. A higher threshold reduced false positives but also meant that more genuine matches were missed. I addressed this by comparing a range of thresholds and considering the results for both image orientations. This helped me justify selecting a threshold of 0.37 as a compromise that maintained high specificity as I put a slight more priority on avoiding false positives even if it meant missing some genuine matches.
 
 # Feedback
 
-<!-- How you responded to and used feedback during the project, with specific examples. -->
+I used the results of my analysis and the project requirements to check and improve my work, particularly by ensuring that the final report presented the real-pair results rather than the exploratory mock results. I also considered how clearly the findings were explained and included the reasoning behind my threshold selection. I have submitted my contribution through a GitHub pull request so that other group members can review it. As the pull request is currently awaiting review, I will take on board any further suggestions from the group before the final report is completed.

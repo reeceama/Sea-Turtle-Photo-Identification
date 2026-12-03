@@ -31,23 +31,25 @@ The classifier was evaluated using true positives (TP), true negatives (TN), fal
 
 | Metric | Left-facing | Right-facing |
 |---|---:|---:|
-| True positives | 20 | 16 |
-| False positives | 7 | 7 |
-| True negatives | 2,594 | 2,594 |
-| False negatives | 20 | 24 |
-| Sensitivity | 0.500 | 0.400 |
-| Specificity | 0.997 | 0.997 |
-| Accuracy | 0.990 | 0.988 |
-| Precision | 0.741 | 0.696 |
+| True positives | 27 | 24 |
+| False positives | 23 | 18 |
+| True negatives | 2,578 | 2,583 |
+| False negatives | 13 | 16 |
+| Sensitivity | 0.675 | 0.600 |
+| Specificity | 0.991 | 0.993 |
+| Accuracy | 0.986 | 0.987 |
+| Precision | 0.540 | 0.571 |
 
-*Table: Classification results for left- and right-facing image pairs at \(T=0.37\).* 
+*Table: Classification results for left- and right-facing image pairs at \(T=0.31\).*
 
 # ROC curves, AUC and thresholds
-The choice of threshold involves a trade-off between sensitivity and specificity. Increasing the threshold makes the classifier more selective when identifying matches, reducing false positives but potentially increasing false negatives. Conversely, lowering the threshold identifies more genuine matches but can also result in more incorrect matches.
+The choice of threshold involves a trade-off between sensitivity and specificity. Lowering the threshold increases the number of genuine matches identified but can also increase false positives. Conversely, increasing the threshold reduces false positives but can result in more genuine matches being missed.
 
-A threshold of \(T=0.37\) was selected as a compromise, prioritising high specificity while retaining some of the ability to identify genuine matches. For both orientations, specificity was approximately 99.7%, with only seven false positives out of 2,601 non-matching pairs. Sensitivity was 50% for left-facing pairs and 40% for right-facing pairs, showing that some genuine matches were still missed.
+Following the feedback on the progress report, threshold selection was reconsidered using the ROC curve, where a classifier closer to the top-left corner achieves a better balance between sensitivity and specificity. The closest threshold was 0.31 for left-facing pairs and 0.30 for right-facing pairs. A common threshold of \(T=0.31\) was selected as a compromise across both orientations.
 
-The dataset contains substantially more non-matching pairs than matching pairs (2,601 compared with 40). Therefore, accuracy alone does not provide a complete picture of classifier performance, and sensitivity and specificity are also important when assessing the results.
+At this threshold, sensitivity is 67.5% for left-facing pairs and 60% for right-facing pairs, while specificity remains above 99% for both. Compared with the previous threshold of 0.37, this improves the identification of genuine matches, although it also increases the number of false positives. This reflects the trade-off involved in selecting a threshold.
+
+The dataset contains substantially more non-matching pairs than matching pairs (2,601 compared with 40). Therefore, accuracy alone can be misleading, and sensitivity, specificity and precision are also important when evaluating classifier performance.
 
 # LLM classifier
 

@@ -14,6 +14,10 @@ source("code/setup.R")
 # MOCK DATA ANALYSIS
 # =====================================
 
+# Previous exploratory work, retained for reference.
+# The original mock-pair generator is no longer available.
+
+if (FALSE) {
 set.seed(123)
 mock_data <- mock_pairs()
 
@@ -189,6 +193,7 @@ legend("center",
        lty = c(1, 2, 3))
 
 dev.off()
+}
 
 # =====================================
 # REAL DATA ANALYSIS
@@ -201,7 +206,7 @@ left_data <- pairs_left
 right_data <- pairs_right
 
 # Set a similarity threshold
-T <- 0.37
+T <- 0.31
 
 # Predict whether each pair shows the same turtle
 left_data$predicted <- ifelse(left_data$sim > T, 1, 0)
