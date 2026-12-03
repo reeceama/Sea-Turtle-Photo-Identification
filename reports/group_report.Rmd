@@ -25,8 +25,29 @@ source("code/analysis.R")
 # Data and pairs
 
 # Threshold classifiers
+A threshold classifier determines whether two images show the same turtle by comparing their similarity score with a chosen threshold, \(T\). If the score is at least \(T\), the pair is classified as a match; otherwise, it is classified as a non-match.
+
+The classifier was evaluated using true positives (TP), true negatives (TN), false positives (FP) and false negatives (FN). Sensitivity measures the proportion of genuine matches correctly identified, while specificity measures the proportion of non-matching pairs correctly rejected. Accuracy measures the overall proportion of correct classifications, and precision measures the proportion of predicted matches that are genuine matches.
+
+| Metric | Left-facing | Right-facing |
+|---|---:|---:|
+| True positives | 20 | 16 |
+| False positives | 7 | 7 |
+| True negatives | 2,594 | 2,594 |
+| False negatives | 20 | 24 |
+| Sensitivity | 0.500 | 0.400 |
+| Specificity | 0.997 | 0.997 |
+| Accuracy | 0.990 | 0.988 |
+| Precision | 0.741 | 0.696 |
+
+*Table: Classification results for left- and right-facing image pairs at \(T=0.37\).* 
 
 # ROC curves, AUC and thresholds
+The choice of threshold involves a trade-off between sensitivity and specificity. Increasing the threshold makes the classifier more selective when identifying matches, reducing false positives but potentially increasing false negatives. Conversely, lowering the threshold identifies more genuine matches but can also result in more incorrect matches.
+
+A threshold of \(T=0.37\) was selected as a compromise, prioritising high specificity while retaining some of the ability to identify genuine matches. For both orientations, specificity was approximately 99.7%, with only seven false positives out of 2,601 non-matching pairs. Sensitivity was 50% for left-facing pairs and 40% for right-facing pairs, showing that some genuine matches were still missed.
+
+The dataset contains substantially more non-matching pairs than matching pairs (2,601 compared with 40). Therefore, accuracy alone does not provide a complete picture of classifier performance, and sensitivity and specificity are also important when assessing the results.
 
 # LLM classifier
 
