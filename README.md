@@ -1,6 +1,6 @@
 # Sea-Turtle-Photo-Identification
 
-MTH6101 Introduction to Machine Learning group project: Ahsan, Anjanpreet, Matas, Ozair, Reece.
+MTH6101 Introduction to Machine Learning group project: Ahsan, Anjanpreet, Ozair, Reece.
 
 Building and comparing classification models for sea turtle photo-identification (same side matching and dimensionality reduction).
 

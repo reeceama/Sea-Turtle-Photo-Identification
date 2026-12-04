@@ -1,7 +1,7 @@
 ---
 title: "Progress Report"
 subtitle: "MTH6101 Introduction to Machine Learning: Group Project"
-author: "Ahsan, Anjanpreet, Matas, Ozair, Reece"
+author: "Ahsan, Anjanpreet, Ozair, Reece"
 output: pdf_document
 fontsize: 11pt
 geometry: margin=2cm
