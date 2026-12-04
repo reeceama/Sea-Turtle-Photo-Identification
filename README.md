@@ -25,6 +25,7 @@ Building and comparing classification models for sea turtle photo-identification
 1. Install R, RStudio and git.
 2. In RStudio: **File → New Project → Version Control → Git** and paste `https://github.com/reeceama/Sea-Turtle-Photo-Identification.git`
 3. Always open the project with `Sea-Turtle-Photo-Identification.Rproj` so file paths work.
+4. Install the packages listed at the top of `code/setup.R`. If any are missing, sourcing `setup.R` stops and shows the exact line to run.
 
 ## Every time you work
 
