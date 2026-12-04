@@ -6,7 +6,9 @@
 # Save outputs to outputs/task2/.
 
 source("code/setup.R")
-source("code/mock/mock_pairs.R")
+source("code/task1/pairs.R")
 source("code/task2/pair_auc.R")
 print(pair_auc(pairs_left))
 print(pair_auc(pairs_right))
+nrow(pairs_left); sum(pairs_left$same)
+nrow(pairs_right); sum(pairs_right$same)
