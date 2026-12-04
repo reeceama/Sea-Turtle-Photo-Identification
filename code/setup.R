@@ -5,7 +5,7 @@
 # Packages the project needs; installs any that are missing, then loads them
 packages <- c("pROC")
 missing <- packages[!packages %in% rownames(installed.packages())]
-if (length(missing) > 0) install.packages(missing)
+if (length(missing) > 0) install.packages(missing, repos = "https://cloud.r-project.org")
 invisible(lapply(packages, library, character.only = TRUE))
 
 annotations <- read.csv("data/annotations.csv", stringsAsFactors = TRUE)
