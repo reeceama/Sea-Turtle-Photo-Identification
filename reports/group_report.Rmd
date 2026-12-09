@@ -25,8 +25,31 @@ source("code/analysis.R")
 # Data and pairs
 
 # Threshold classifiers
+A threshold classifier determines whether two images show the same turtle by comparing their similarity score with a chosen threshold, \(T\). If the score is at least \(T\), the pair is classified as a match; otherwise, it is classified as a non-match.
+
+The classifier was evaluated using true positives (TP), true negatives (TN), false positives (FP) and false negatives (FN). Sensitivity measures the proportion of genuine matches correctly identified, while specificity measures the proportion of non-matching pairs correctly rejected. Accuracy measures the overall proportion of correct classifications, and precision measures the proportion of predicted matches that are genuine matches.
+
+| Metric | Left-facing | Right-facing |
+|---|---:|---:|
+| True positives | 27 | 24 |
+| False positives | 23 | 18 |
+| True negatives | 2,578 | 2,583 |
+| False negatives | 13 | 16 |
+| Sensitivity | 0.675 | 0.600 |
+| Specificity | 0.991 | 0.993 |
+| Accuracy | 0.986 | 0.987 |
+| Precision | 0.540 | 0.571 |
+
+*Table: Classification results for left- and right-facing image pairs at \(T=0.31\).*
 
 # ROC curves, AUC and thresholds
+The choice of threshold involves a trade-off between sensitivity and specificity. Lowering the threshold increases the number of genuine matches identified but can also increase false positives. Conversely, increasing the threshold reduces false positives but can result in more genuine matches being missed.
+
+Following the feedback on the progress report, threshold selection was reconsidered using the ROC curve, where a classifier closer to the top-left corner achieves a better balance between sensitivity and specificity. The closest threshold was 0.31 for left-facing pairs and 0.30 for right-facing pairs. A common threshold of \(T=0.31\) was selected as a compromise across both orientations.
+
+At this threshold, sensitivity is 67.5% for left-facing pairs and 60% for right-facing pairs, while specificity remains above 99% for both. Compared with the previous threshold of 0.37, this improves the identification of genuine matches, although it also increases the number of false positives. This reflects the trade-off involved in selecting a threshold.
+
+The dataset contains substantially more non-matching pairs than matching pairs (2,601 compared with 40). Therefore, accuracy alone can be misleading, and sensitivity, specificity and precision are also important when evaluating classifier performance.
 
 # LLM classifier
 

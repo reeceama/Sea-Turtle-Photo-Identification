@@ -5,6 +5,15 @@ Record each analytical decision: what we decided, when, why, and what alternativ
 ## Task 1 — Threshold classifiers
 
 ## Task 2 — ROC curves, AUC and thresholds
+Decision by Anjanpreet, 3 December 2026.
+
+Initially selected T = 0.37, prioritising specificity.
+
+Following lecturer feedback on selecting thresholds using the ROC top-left criterion, reconsidered the choice and selected a shared threshold of T = 0.31. 
+
+This improved sensitivity for both orientations while maintaining specificity above 99%. 
+
+Although T = 0.30 was marginally closer to the top-left for right-facing pairs, T = 0.31 was chosen as a common threshold for both orientations.
 
 ## Task 3 — LLM classifier
 Proposed by Ahsan, 13 November 2026; awaiting group agreement.
