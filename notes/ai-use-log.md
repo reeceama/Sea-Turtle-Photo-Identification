@@ -10,3 +10,4 @@ Running log of AI use: which tools we used and what for. The AI Use Statement fo
 | 29 Nov 2026 | Ozair | Claude | Substantial help: writing pair_auc(), and setting up Git, a GitHub token and a pull request. |
 | 30 Nov 2026 | Reece | Claude Opus 5.5 | Assisted in writing and explaining the pairs code, and used to test how it integrates into the group's code. |
 | 7 Dec 2026 | Reece | Claude Opus 5.5 | Assisted in reviewing pull requests and updating the setup file. |
+| 4 Dec 2026 | Ozair | Claude | Help with the ROC plot: plot and legend code supplied by Claude, based on the lecture notes' example. |
