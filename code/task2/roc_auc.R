@@ -24,3 +24,18 @@ legend("bottomright",
                   paste("right-right, AUC =", round(pair_auc(pairs_right), 3))),
        col = c("purple", "red"), lwd = 2)
 dev.off()
+
+# 95% confidence intervals for each AUC (DeLong)
+print(ci.auc(roc_left))
+print(ci.auc(roc_right))
+
+# First attempt: unpaired DeLong test (pROC warned the curves look paired)
+print(roc.test(roc_left, roc_right, paired = FALSE))
+
+# Check that left and right pairs match (same turtles, same sessions)
+print(all(pairs_left$id1 == pairs_right$id1 & pairs_left$id2 == pairs_right$id2))
+date_of <- setNames(as.character(features$date), basename(as.character(features$path)))
+print(all(date_of[pairs_left$img1] == date_of[pairs_right$img1] & date_of[pairs_left$img2] == date_of[pairs_right$img2]))
+
+# Both match, so the paired DeLong test is the final choice
+print(roc.test(roc_left, roc_right, paired = TRUE))

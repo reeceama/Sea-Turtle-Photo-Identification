@@ -10,6 +10,11 @@ Split the pairs by turtle: 20 turtles picked at random for validation (seed 6101
 The alternative was splitting the pairs at random, but that would put the same turtle in both sets, so the test results would be flattered by turtles the threshold was chosen on. An even split gives both sets 20 matches.
 
 ## Task 2 — ROC curves, AUC and thresholds
+Decided by Ozair, 14 December 2026 (use of all pairs rather than the test set proposed, awaiting group agreement).
+
+Compared the left and right AUCs with the paired DeLong test. The unpaired test was run first, but pROC warned that the curves looked paired. Checked that every left pair has a right twin with the same two turtles and the same two sessions (both checks TRUE in roc_auc.R), so the two classifiers are scored on the same 2,641 turtle-pairs and the paired test is appropriate. Results: unpaired p = 0.36, paired p = 0.33; no significant difference either way.
+
+The ROC curves and AUCs use all pairs rather than only the test set, because AUC does not depend on a threshold, so nothing is tuned on the data it is measured on. Using all pairs keeps 40 matches per side instead of 20.
 
 ## Task 3 — LLM classifier
 Proposed by Ahsan, 13 November 2026; awaiting group agreement.

@@ -12,3 +12,4 @@ Running log of AI use: which tools we used and what for. The AI Use Statement fo
 | 7 Dec 2026 | Reece | Claude Opus 5.5 | Assisted in reviewing pull requests and updating the setup file. |
 | 12 Dec 2026 | Reece | Claude Opus 5.5 | Assisted in writing the validation/test split, the classifier code and the similarity plot. |
 | 4 Dec 2026 | Ozair | Claude | Help with the ROC plot: plot and legend code supplied by Claude, based on the lecture notes' example. |
+| 14 Dec 2026 | Ozair | Claude | Interpreting the confidence intervals and DeLong test, amd identifying that the left and right pairs are paired, with the check code and paired test supplied by Claude. |
