@@ -39,3 +39,15 @@ print(all(date_of[pairs_left$img1] == date_of[pairs_right$img1] & date_of[pairs_
 
 # Both match, so the paired DeLong test is the final choice
 print(roc.test(roc_left, roc_right, paired = TRUE))
+
+# Hardest pairs: matches with the lowest similarity
+matches_left <- pairs_left[pairs_left$same == 1, ]
+print(head(matches_left[order(matches_left$sim), ], 5))
+matches_right <- pairs_right[pairs_right$same == 1, ]
+print(head(matches_right[order(matches_right$sim), ], 5))
+
+# Hardest pairs: non-matches with the highest similarity
+nonmatches_left <- pairs_left[pairs_left$same == 0, ]
+print(head(nonmatches_left[order(-nonmatches_left$sim), ], 5))
+nonmatches_right <- pairs_right[pairs_right$same == 0, ]
+print(head(nonmatches_right[order(-nonmatches_right$sim), ], 5))
