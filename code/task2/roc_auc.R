@@ -51,3 +51,13 @@ nonmatches_left <- pairs_left[pairs_left$same == 0, ]
 print(head(nonmatches_left[order(-nonmatches_left$sim), ], 5))
 nonmatches_right <- pairs_right[pairs_right$same == 0, ]
 print(head(nonmatches_right[order(-nonmatches_right$sim), ], 5))
+
+# Test-set AUCs (Reece's split by turtle), as a check alongside the all-pairs results
+print(sum(split_left$test$same)); print(sum(split_right$test$same))
+print(pair_auc(split_left$test))
+print(pair_auc(split_right$test))
+
+roc_left_test <- roc(split_left$test$same, split_left$test$sim, levels = c(0, 1), direction = "<", quiet = TRUE)
+roc_right_test <- roc(split_right$test$same, split_right$test$sim, levels = c(0, 1), direction = "<", quiet = TRUE)
+print(ci.auc(roc_left_test))
+print(ci.auc(roc_right_test))
