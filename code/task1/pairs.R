@@ -29,7 +29,7 @@ pair_sims <- function(features) {
   # Cosine similarity between the two feature vectors.
   x <- as.matrix(features[, grep("^feature_", names(features))])
   x <- x / sqrt(rowSums(x^2))
-  sim <- rowSums(x[index[, 1],] * x[index[, 2], ])
+  sim <- rowSums(x[index[, 1], , drop = FALSE] * x[index[, 2], , drop = FALSE])
   
   data.frame(
     img1 = basename(as.character(features$path[index[, 1]])),
