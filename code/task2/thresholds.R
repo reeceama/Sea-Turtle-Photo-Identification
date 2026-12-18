@@ -16,12 +16,13 @@ source("code/task1/pairs.R")
 left_data <- pairs_left
 right_data <- pairs_right
 
-# Set a similarity threshold
-T <- 0.31
+# Set orientation-specific similarity thresholds
+T_left <- 0.14
+T_right <- 0.13
 
 # Predict whether each pair shows the same turtle
-left_data$predicted <- ifelse(left_data$sim > T, 1, 0)
-right_data$predicted <- ifelse(right_data$sim > T, 1, 0)
+left_data$predicted <- ifelse(left_data$sim > T_left, 1, 0)
+right_data$predicted <- ifelse(right_data$sim > T_right, 1, 0)
 
 # Create confusion matrices
 left_cm <- table(
@@ -75,7 +76,7 @@ right_accuracy
 right_precision
 
 # Test different thresholds
-thresholds <- seq(0.30, 0.70, by = 0.01)
+thresholds <- seq(0.10, 0.70, by = 0.01)
 
 # Create empty data frames to store results
 left_results <- data.frame()
@@ -164,6 +165,29 @@ right_results$youden_J <-
 right_results$F1 <-
   2 * right_results$sensitivity * right_results$precision /
   (right_results$sensitivity + right_results$precision)
+
+# Calculate distance from the top-left ROC corner
+
+left_results$roc_distance <- sqrt(
+  (1 - left_results$sensitivity)^2 +
+    (1 - left_results$specificity)^2
+)
+
+right_results$roc_distance <- sqrt(
+  (1 - right_results$sensitivity)^2 +
+    (1 - right_results$specificity)^2
+)
+
+# Identify the closest thresholds to the top-left corner
+
+best_left <- left_results[
+  which.min(left_results$roc_distance), ]
+
+best_right <- right_results[
+  which.min(right_results$roc_distance), ]
+
+print(best_left)
+print(best_right)
 
 # Display updated results
 print(left_results)
