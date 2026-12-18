@@ -10,6 +10,11 @@ Split the pairs by turtle: 20 turtles picked at random for validation (seed 6101
 The alternative was splitting the pairs at random, but that would put the same turtle in both sets, so the test results would be flattered by turtles the threshold was chosen on. An even split gives both sets 20 matches.
 
 ## Task 2 — ROC curves, AUC and thresholds
+Decided by Anjanpreet, 18 December 2026 (discussed with Reece).
+
+Initially selected a common threshold of T = 0.37, prioritising specificity. Following lecturer feedback on selecting thresholds using the ROC top-left criterion, extended the threshold comparison and calculated the distance from the top-left corner. 
+Selected separate thresholds of T = 0.14 for left-facing pairs and T = 0.13 for right-facing pairs. These gave sensitivities of 90% and 95%, respectively, while maintaining specificities of approximately 91% for both orientations. This improved sensitivity but increased false positives, reflecting the trade-off involved in threshold selection.
+
 Decided by Ozair, 14 December 2026 (use of all pairs rather than the test set proposed, awaiting group agreement).
 
 Compared the left and right AUCs with the paired DeLong test. The unpaired test was run first, but pROC warned that the curves looked paired. Checked that every left pair has a right twin with the same two turtles and the same two sessions (both checks TRUE in roc_auc.R), so the two classifiers are scored on the same 2,641 turtle-pairs and the paired test is appropriate. Results: unpaired p = 0.36, paired p = 0.33; no significant difference either way.
