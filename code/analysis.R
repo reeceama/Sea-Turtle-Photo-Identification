@@ -29,4 +29,4 @@ source("code/setup.R")
 
 
 # ----- Combined results table -----
-# From code/results_table.R
+source("code/results_table.R")
