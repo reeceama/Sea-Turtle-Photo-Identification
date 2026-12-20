@@ -15,3 +15,4 @@ Running log of AI use: which tools we used and what for. The AI Use Statement fo
 | 14-15 Dec 2026 | Ozair | Claude | Interpreting the confidence intervals and DeLong test, and identifying that the left and right pairs are paired (check code and paired test supplied by Claude). Claude pointed out which turtles and images cause errors, and suggested using head-box size as evidence. |
 | 16 Dec 2026 | Ozair | Claude | Test-set AUC code: confidence-interval lines supplied by Claude. |
 | 18 Dec 2026 | Ozair | Claude | Cumulative variance, the AUC-against-k loop and both task (v) figures: code supplied by Claude; help interpreting the results. |
+| 8–20 Dec 2026 | Ahsan | ChatGPT 6.2 Instant; ChatGPT assistance | Used ChatGPT 6.2 Instant to classify 70 turtle image pairs. Substantial ChatGPT assistance revising sampling and scoring code, interpreting metrics and documenting the work. |
