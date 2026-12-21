@@ -1,227 +1,183 @@
 # Task 2b — Thresholds and metrics
-# Rough exploratory work
-# Suggest values for T and report suitable metrics. How should sensitivity and specificity be balanced,
-# and which matters more here? Why might accuracy alone be misleading for this dataset?
-# Keep everything; move good work into code/analysis.R.
-# Save outputs to outputs/task2/.
-
-# Task 2b — Thresholds and metrics
-# Rough exploratory work
+# Select thresholds using validation data only.
+# Evaluate final performance using test data only.
 
 source("code/setup.R")
-
-# Load the real image pairs
 source("code/task1/pairs.R")
 
-left_data <- pairs_left
-right_data <- pairs_right
-
-# Set orientation-specific similarity thresholds
-T_left <- 0.14
-T_right <- 0.13
-
-# Predict whether each pair shows the same turtle
-left_data$predicted <- ifelse(left_data$sim > T_left, 1, 0)
-right_data$predicted <- ifelse(right_data$sim > T_right, 1, 0)
-
-# Create confusion matrices
-left_cm <- table(
-  Actual = factor(left_data$same, levels = c(0, 1)),
-  Predicted = factor(left_data$predicted, levels = c(0, 1))
-)
-
-right_cm <- table(
-  Actual = factor(right_data$same, levels = c(0, 1)),
-  Predicted = factor(right_data$predicted, levels = c(0, 1))
-)
-
-# Display confusion matrices
-print(left_cm)
-print(right_cm)
-
-# Calculate metrics for left-side pairs
-
-left_TN <- left_cm["0", "0"]
-left_FP <- left_cm["0", "1"]
-left_FN <- left_cm["1", "0"]
-left_TP <- left_cm["1", "1"]
-
-left_sensitivity <- left_TP / (left_TP + left_FN)
-left_specificity <- left_TN / (left_TN + left_FP)
-left_accuracy <- (left_TP + left_TN) / sum(left_cm)
-left_precision <- left_TP / (left_TP + left_FP)
-
-# Calculate metrics for right-side pairs
-
-right_TN <- right_cm["0", "0"]
-right_FP <- right_cm["0", "1"]
-right_FN <- right_cm["1", "0"]
-right_TP <- right_cm["1", "1"]
-
-right_sensitivity <- right_TP / (right_TP + right_FN)
-right_specificity <- right_TN / (right_TN + right_FP)
-right_accuracy <- (right_TP + right_TN) / sum(right_cm)
-right_precision <- right_TP / (right_TP + right_FP)
-
-# Display results
-
-left_sensitivity
-left_specificity
-left_accuracy
-left_precision
-
-right_sensitivity
-right_specificity
-right_accuracy
-right_precision
-
-# Test different thresholds
+# Candidate thresholds
 thresholds <- seq(0.10, 0.70, by = 0.01)
 
-# Create empty data frames to store results
-left_results <- data.frame()
-right_results <- data.frame()
 
-# Compare thresholds for left-side pairs
-for (t in thresholds) {
+# ----- Select thresholds using validation data -----
+
+calculate_validation_metrics <- function(data, thresholds) {
   
-  predicted <- ifelse(left_data$sim > t, 1, 0)
-  
-  cm <- table(
-    Actual = factor(left_data$same, levels = c(0, 1)),
-    Predicted = factor(predicted, levels = c(0, 1))
+  results <- data.frame(
+    threshold = thresholds,
+    sensitivity = NA,
+    specificity = NA
   )
   
-  TN <- cm["0", "0"]
-  FP <- cm["0", "1"]
-  FN <- cm["1", "0"]
-  TP <- cm["1", "1"]
+  for (i in seq_along(thresholds)) {
+    
+    t <- thresholds[i]
+    
+    predicted <- ifelse(data$sim > t, 1, 0)
+    
+    cm <- table(
+      Actual = factor(data$same, levels = c(0, 1)),
+      Predicted = factor(predicted, levels = c(0, 1))
+    )
+    
+    TN <- cm["0", "0"]
+    FP <- cm["0", "1"]
+    FN <- cm["1", "0"]
+    TP <- cm["1", "1"]
+    
+    results$sensitivity[i] <- TP / (TP + FN)
+    results$specificity[i] <- TN / (TN + FP)
+  }
   
-  sensitivity <- TP / (TP + FN)
-  specificity <- TN / (TN + FP)
-  accuracy <- (TP + TN) / sum(cm)
-  precision <- ifelse(TP + FP == 0, NA, TP / (TP + FP))
+  results$balanced_accuracy <-
+    (results$sensitivity + results$specificity) / 2
   
-  left_results <- rbind(left_results, data.frame(
-    threshold = t,
-    sensitivity = sensitivity,
-    specificity = specificity,
-    accuracy = accuracy,
-    precision = precision
-  ))
-}
-
-# Compare thresholds for right-side pairs
-for (t in thresholds) {
-  
-  predicted <- ifelse(right_data$sim > t, 1, 0)
-  
-  cm <- table(
-    Actual = factor(right_data$same, levels = c(0, 1)),
-    Predicted = factor(predicted, levels = c(0, 1))
+  results$roc_distance <- sqrt(
+    (1 - results$sensitivity)^2 +
+      (1 - results$specificity)^2
   )
   
-  TN <- cm["0", "0"]
-  FP <- cm["0", "1"]
-  FN <- cm["1", "0"]
-  TP <- cm["1", "1"]
-  
-  sensitivity <- TP / (TP + FN)
-  specificity <- TN / (TN + FP)
-  accuracy <- (TP + TN) / sum(cm)
-  precision <- ifelse(TP + FP == 0, NA, TP / (TP + FP))
-  
-  right_results <- rbind(right_results, data.frame(
-    threshold = t,
-    sensitivity = sensitivity,
-    specificity = specificity,
-    accuracy = accuracy,
-    precision = precision
-  ))
+  results
 }
 
-# Display results
-print(left_results)
-print(right_results)
+# Calculate validation results separately for each orientation
 
-# Additional threshold comparison metrics
-
-left_results$balanced_accuracy <-
-  (left_results$sensitivity + left_results$specificity) / 2
-
-left_results$youden_J <-
-  left_results$sensitivity + left_results$specificity - 1
-
-left_results$F1 <-
-  2 * left_results$sensitivity * left_results$precision /
-  (left_results$sensitivity + left_results$precision)
-
-right_results$balanced_accuracy <-
-  (right_results$sensitivity + right_results$specificity) / 2
-
-right_results$youden_J <-
-  right_results$sensitivity + right_results$specificity - 1
-
-right_results$F1 <-
-  2 * right_results$sensitivity * right_results$precision /
-  (right_results$sensitivity + right_results$precision)
-
-# Calculate distance from the top-left ROC corner
-
-left_results$roc_distance <- sqrt(
-  (1 - left_results$sensitivity)^2 +
-    (1 - left_results$specificity)^2
+left_validation_results <- calculate_validation_metrics(
+  split_left$validation, thresholds
 )
 
-right_results$roc_distance <- sqrt(
-  (1 - right_results$sensitivity)^2 +
-    (1 - right_results$specificity)^2
+right_validation_results <- calculate_validation_metrics(
+  split_right$validation, thresholds
 )
 
-# Identify the closest thresholds to the top-left corner
+# Select the thresholds closest to the top-left ROC corner
 
-best_left <- left_results[
-  which.min(left_results$roc_distance), ]
+best_left <- left_validation_results[
+  which.min(left_validation_results$roc_distance), ]
 
-best_right <- right_results[
-  which.min(right_results$roc_distance), ]
+best_right <- right_validation_results[
+  which.min(right_validation_results$roc_distance), ]
+
+T_left <- round(best_left$threshold, 2)
+T_right <- round(best_right$threshold, 2)
 
 print(best_left)
 print(best_right)
 
-# Display updated results
-print(left_results)
-print(right_results)
+cat("Selected left threshold:", T_left, "\n")
+cat("Selected right threshold:", T_right, "\n")
 
-# Save real-data threshold results
+
+# ----- Evaluate using test data only -----
+
+evaluate_test <- function(data, threshold) {
+  
+  predicted <- ifelse(data$sim > threshold, 1, 0)
+  
+  cm <- table(
+    Actual = factor(data$same, levels = c(0, 1)),
+    Predicted = factor(predicted, levels = c(0, 1))
+  )
+  
+  TN <- cm["0", "0"]
+  FP <- cm["0", "1"]
+  FN <- cm["1", "0"]
+  TP <- cm["1", "1"]
+  
+  metrics <- data.frame(
+    threshold = threshold,
+    TP = TP,
+    FP = FP,
+    TN = TN,
+    FN = FN,
+    sensitivity = TP / (TP + FN),
+    specificity = TN / (TN + FP),
+    accuracy = (TP + TN) / sum(cm),
+    precision = ifelse(TP + FP == 0, NA, TP / (TP + FP))
+  )
+  
+  list(
+    confusion_matrix = cm,
+    metrics = metrics
+  )
+}
+
+# Evaluate the fixed validation-selected thresholds on test data
+
+left_test_result <- evaluate_test(split_left$test, T_left)
+right_test_result <- evaluate_test(split_right$test, T_right)
+
+cat("\nLeft-facing test confusion matrix:\n")
+print(left_test_result$confusion_matrix)
+
+cat("\nRight-facing test confusion matrix:\n")
+print(right_test_result$confusion_matrix)
+
+left_test_metrics <- left_test_result$metrics
+right_test_metrics <- right_test_result$metrics
+
+cat("\nLeft-facing test metrics:\n")
+print(left_test_metrics)
+
+cat("\nRight-facing test metrics:\n")
+print(right_test_metrics)
+
+
+# ----- Save results -----
 
 write.csv(
-  left_results,
+  left_validation_results,
+  "outputs/task2/threshold_metrics_left_validation.csv",
+  row.names = FALSE
+)
+
+write.csv(
+  right_validation_results,
+  "outputs/task2/threshold_metrics_right_validation.csv",
+  row.names = FALSE
+)
+
+write.csv(
+  left_test_metrics,
   "outputs/task2/threshold_metrics_left_real.csv",
   row.names = FALSE
 )
 
 write.csv(
-  right_results,
+  right_test_metrics,
   "outputs/task2/threshold_metrics_right_real.csv",
   row.names = FALSE
 )
 
 
-# Save left-side threshold comparison graph
+# ----- Validation threshold comparison graphs -----
+
 png("outputs/task2/threshold_tradeoff_left_real.png",
     width = 900, height = 650)
 
-plot(left_results$threshold, left_results$sensitivity,
+plot(left_validation_results$threshold,
+     left_validation_results$sensitivity,
      type = "b", pch = 16, ylim = c(0, 1),
      xlab = "Similarity threshold",
      ylab = "Metric value",
-     main = "Left-side threshold comparison")
+     main = "Left-facing validation threshold comparison")
 
-lines(left_results$threshold, left_results$specificity,
+lines(left_validation_results$threshold,
+      left_validation_results$specificity,
       type = "b", pch = 17, lty = 2)
 
-lines(left_results$threshold, left_results$balanced_accuracy,
+lines(left_validation_results$threshold,
+      left_validation_results$balanced_accuracy,
       type = "b", pch = 15, lty = 3)
 
 legend("center",
@@ -232,20 +188,22 @@ legend("center",
 dev.off()
 
 
-# Save right-side threshold comparison graph
 png("outputs/task2/threshold_tradeoff_right_real.png",
     width = 900, height = 650)
 
-plot(right_results$threshold, right_results$sensitivity,
+plot(right_validation_results$threshold,
+     right_validation_results$sensitivity,
      type = "b", pch = 16, ylim = c(0, 1),
      xlab = "Similarity threshold",
      ylab = "Metric value",
-     main = "Right-side threshold comparison")
+     main = "Right-facing validation threshold comparison")
 
-lines(right_results$threshold, right_results$specificity,
+lines(right_validation_results$threshold,
+      right_validation_results$specificity,
       type = "b", pch = 17, lty = 2)
 
-lines(right_results$threshold, right_results$balanced_accuracy,
+lines(right_validation_results$threshold,
+      right_validation_results$balanced_accuracy,
       type = "b", pch = 15, lty = 3)
 
 legend("center",

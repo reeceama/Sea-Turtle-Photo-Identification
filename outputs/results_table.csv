@@ -1,5 +1,10 @@
 "Metric","Left_facing","Right_facing"
-"Sensitivity",0.9,0.95
-"Specificity",0.915417147251057,0.91118800461361
-"Accuracy",0.915183642559636,0.911775842483908
-"Precision",0.140625,0.141263940520446
+"Threshold","0.18","0.18"
+"True positives (TP)","16","17"
+"False positives (FP)","30","23"
+"True negatives (TN)","588","595"
+"False negatives (FN)","4","3"
+"Sensitivity","0.800","0.850"
+"Specificity","0.951","0.963"
+"Accuracy","0.947","0.959"
+"Precision","0.348","0.425"
