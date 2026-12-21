@@ -28,3 +28,9 @@ The sample is saved and reused. No LLM responses have been collected.
 ## Task 4 — LLM vs threshold classifiers
 
 ## Task 5 — PCA
+
+Decided by Ozair, 18 December 2026.
+
+Fitted one PCA on all 160 images (left and right together), centred but not scaled, so both sides are reduced in the same way and stay comparable; the features are all on the same kind of scale, so scaling was not needed, and pca_pairs() expects centred scores. With 160 images there are at most 159 components with variance, so k runs from 1 to 159, with every value from 1 to 20 (where the AUC changes fastest) and every 5 after that, plus k = 91.
+
+91 components explain 90% of the variance, but about 20 components already give AUC within about 0.01 of the original features. The alternative of choosing k by the 90% variance rule would keep far more components than matching needs.
