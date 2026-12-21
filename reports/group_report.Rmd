@@ -28,6 +28,18 @@ source("code/analysis.R")
 
 # ROC curves, AUC and thresholds
 
+Figure \ref{fig:roc} shows the ROC curves for the two classifiers. Each curve traces sensitivity against the false positive rate as the threshold T varies, and the area under it (AUC) summarises performance in one number, from 0.5 for random guessing to 1 for a perfect classifier. Both curves rise steeply near the top-left corner, so both classifiers are very good: the AUC is 0.977 for left-left pairs and 0.954 for right-right pairs. The curves cross: the right side is slightly higher at very low false positive rates, but the left side reaches 100% sensitivity sooner, at a false positive rate of about 0.17.
+
+```{r roc, fig.cap = "ROC curves for the left-left and right-right classifiers, with their AUCs.", out.width = "50%", fig.align = "center"}
+knitr::include_graphics("outputs/task2/roc_curves.png")
+```
+
+To judge whether this difference is real, we used the DeLong method, which estimates the standard error of an AUC from the data and gives both confidence intervals and a test of whether two AUCs differ. The 95% confidence intervals are 0.963–0.990 (left) and 0.906–1 (right); the right interval is about three times wider. Every left pair has a right "twin" with the same two turtles and the same two sessions, so both classifiers are scored on the same 2,641 turtle-pairs and we used the paired version of the test. The difference in AUC is 0.023 (95% CI −0.023 to 0.069, p = 0.33), so it is not statistically significant.
+
+As a check, we repeated this on the test set from the validation/test split (20 matches per side). The AUCs were 0.972 (left) and 0.925 (right): the same pattern, with wider intervals. The left-left classifier therefore has the higher AUC, but with only 40 matching pairs per side the data cannot show that it is genuinely better.
+
+The hardest pairs suggest why the two sides differ. Turtles t610 and G18-04 are among the lowest-similarity matches on both sides, so some of the difficulty belongs to particular turtles or photo sessions rather than to the side of the face. On the right, the two hardest matches (SM19-53 and t610) have similarity of about 0, no more alike than two different turtles, and these two pairs alone pull the right AUC down and widen its interval. On the left, one photo of t610 is both in the hardest match and in the most similar non-match (similarity 0.54, with turtle G16-43), so a single unusual photo can cause errors in both directions. More generally, the most similar non-matches score well above the hardest matches, so no single threshold can separate all pairs; the choice of threshold is discussed next.
+
 # LLM classifier
 
 # PCA
