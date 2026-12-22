@@ -16,3 +16,4 @@ Running log of AI use: which tools we used and what for. The AI Use Statement fo
 | 16 Dec 2026 | Ozair | Claude | Test-set AUC code: confidence-interval lines supplied by Claude. |
 | 18 Dec 2026 | Ozair | Claude | Cumulative variance, the AUC-against-k loop and both task (v) figures: code supplied by Claude; help interpreting the results. |
 | 8–20 Dec 2026 | Ahsan | ChatGPT 6.2 Instant; ChatGPT assistance | Used ChatGPT 6.2 Instant to classify 70 turtle image pairs. Substantial ChatGPT assistance revising sampling and scoring code, interpreting metrics and documenting the work. |
+| 19-21 Dec 2026 | Ozair | Claude | Assembling the clean task 2a and task 5 sections for analysis.R (code arranged by Claude from my task files) and the pull request description; report section for task (v) and task (ii) ROC/AUC: I drafted each paragraph, and Claude edited for accuracy, clarity and wording, explained the changes, and supplied the figure chunk and decision-note wording. |
