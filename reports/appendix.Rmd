@@ -19,6 +19,16 @@ geometry: margin=2cm
 
 <!-- From notes/ai-use-log.md. Tools used and what for; say where AI was used substantially. -->
 
+All four members used generative AI tools during the project, recorded as we went in `notes/ai-use-log.md`. Every AI-assisted result was checked by running the code on the real data and cross-checking it against other members' work, and all choices of method were made and agreed by the group. This statement summarises the log; the use of an LLM *as a classifier* in task (iii) is part of the analysis and is described in Section 5.
+
+**Ahsan** (ChatGPT). Substantial assistance writing the R code for pair selection, sampling, image preparation and performance scoring for tasks (iii) and (iv); help understanding methods; drafting the LLM prompt and project notes; and help navigating RStudio and GitHub.
+
+**Anjanpreet** (ChatGPT). Help troubleshooting and debugging the R code for the threshold analysis (task ii, thresholds), navigating GitHub branches, commits and pull requests, and reviewing the clarity of report wording.
+
+**Ozair** (Claude). Substantial use for tasks (ii) and (v): explaining the methods (pROC, AUC confidence intervals, the DeLong test, PCA), and supplying much of the R code, including `pair_auc()`, the ROC figure, the confidence intervals and paired DeLong test, and the PCA analysis and figures. Claude also helped interpret the hardest pairs, edited the report sections Ozair drafted, and helped with Git and GitHub.
+
+**Reece** (Claude Opus 5.5, via Claude Code). Planning the project (dividing the tasks, the repository layout, and drafting the project plan, meeting record and decision notes), the mock data code, writing and explaining the pairs code, the validation/test split, the threshold classifier and similarity plot, and reviewing pull requests and updating the setup file.
+
 \newpage
 
 # Group Meeting Record
