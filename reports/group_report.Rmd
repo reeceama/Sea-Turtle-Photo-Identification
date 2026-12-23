@@ -29,18 +29,19 @@ A threshold classifier determines whether two images show the same turtle by com
 
 The classifier was evaluated using true positives (TP), true negatives (TN), false positives (FP) and false negatives (FN). Sensitivity measures the proportion of genuine matches correctly identified, while specificity measures the proportion of non-matching pairs correctly rejected. Accuracy measures the overall proportion of correct classifications, and precision measures the proportion of predicted matches that are genuine matches.
 
-```{r results-table}
-knitr::kable(
-  read.csv("outputs/results_table.csv"),
-  digits = 3,
-  caption = "Test-set classification results for left- and right-facing pairs, using the validation-selected threshold T = 0.18 for both orientations."
-)
-```
+Both sensitivity and specificity are important when evaluating the classifier. However, specificity is particularly important for turtle photo-identification because a false positive could incorrectly identify two different turtles as the same individual, potentially affecting their identification records. False negatives are also undesirable because genuine matches would be missed. Therefore, the aim is to maintain high specificity while retaining sufficient sensitivity, rather than maximising either measure in isolation.
 
 # ROC curves, AUC and thresholds
 Threshold selection was carried out using a separate validation set to avoid using the test data when choosing the thresholds. Twenty turtle identities were randomly selected for validation, with the remaining identities used for testing. Pairs containing identities from both groups were excluded.
 
 Candidate thresholds between 0.10 and 0.70 were evaluated at intervals of 0.01. For each orientation, the threshold closest to the top-left corner of the ROC curve was selected using the validation data. The selected threshold was 0.18 for both left-facing and right-facing pairs. At this threshold, validation sensitivity was 95% for both orientations, while specificity was approximately 95.22% for left-facing pairs and 96.30% for right-facing pairs.
+
+```{r results-table}
+knitr::kable(
+  read.csv("outputs/results_table.csv", colClasses = "character"),
+  caption = "Test-set classification results for left- and right-facing pairs, using the validation-selected threshold T = 0.18 for both orientations."
+)
+```
 
 The selected thresholds were then applied unchanged to the test data. For left-facing pairs, the classifier achieved 80% sensitivity, 95.15% specificity and 94.67% accuracy. For right-facing pairs, it achieved 85% sensitivity, 96.28% specificity and 95.92% accuracy.
 
