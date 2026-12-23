@@ -13,14 +13,24 @@ geometry: margin=2cm
 
 <!-- Your contribution and role in the group. What was particularly effective, and what would you do differently? -->
 
+My main contribution was task (ii)a, the ROC curves and AUC comparison of the left-left and right-right classifiers, including the shared AUC function used by the rest of the group. After a group member left, I also took on task (v), the PCA analysis. I was initially worried about balancing both tasks, but I developed a good workflow and finished my code ahead of schedule.
+
+The part I am most pleased with is working out that the left and right classifiers should be compared with a paired DeLong test, and understanding why. Every left pair has a right pair with the same two turtles and sessions, so the two AUCs are estimated on the same turtle-pairs and are correlated: a pair that is hard on one side tends to be hard on the other. An unpaired test ignores this correlation and so gets the standard error of the difference wrong. This was the point where I became comfortable with what I was doing. I am also pleased with the PCA finding: although 91 components are needed to explain 90% of the variance, about 20 already give almost the same AUC as all 1,536 features, so variance is not the same as the information that tells turtles apart. Looking back, I would have asked for help with GitHub sooner.
+
 # Learning
 
 <!-- What you learned: technical knowledge, machine learning methods, data analysis skills, or working as a group. -->
+
+On the technical side, I now understand what the AUC actually measures and why it is not enough on its own: with only 40 matching pairs per side, a confidence interval and a formal test were needed before saying one classifier was better. Just as importantly, I learned to work with Git and GitHub; commits, pull requests and resolving conflicts all took time to get used to, but I am now comfortable with them.
 
 # Challenges
 
 <!-- The main challenges for you and/or the group, and how you approached and overcame them. -->
 
+The main challenges were taking on task (v) at short notice, balancing the project with other coursework, and learning GitHub and Posit Cloud, which were both new to me. Conflicts on GitHub were a particular difficulty; I overcame them by working out where each conflict was and fixing it while keeping both my own and my group members' work. I also met group members regularly to check we were on the same page and discuss problems, and asked them for advice on GitHub and R.
+
 # Feedback
 
 <!-- How you responded to and used feedback during the project, with specific examples. -->
+
+I used Dr Papafitsoros's feedback on our progress report directly. He asked us to define methods not covered in class, so I added short definitions of the DeLong test and the confidence intervals to the report. Following his suggestion of a validation/test split, I also reported the AUCs on the test set as a check. Reece's review of my pull request led me to correct the description of the k values and to add that the confidence intervals are probably too narrow, because pairs share photos.
