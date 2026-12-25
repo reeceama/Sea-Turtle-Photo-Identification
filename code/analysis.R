@@ -107,7 +107,7 @@ print(round(cum_var[c(1, 2, 5, 10, 20, 50, 100)], 3))
 png("outputs/task5/cumulative_variance.png", width = 1800, height = 1200, res = 300)
 plot(cum_var, type = "l", lwd = 2,
      xlab = "Number of principal components", ylab = "Cumulative variance",
-     main = "PCA of MegaDescriptor features", ylim = c(0, 1))
+     main = "(a) Cumulative variance", ylim = c(0, 1))
 abline(h = 0.9, lty = 2, col = "red")
 abline(v = k90, lty = 2, col = "red")
 dev.off()
@@ -127,11 +127,11 @@ p_full <- pca_pairs(pca, 159)
 print(all(p_full$left$img1 == pairs_left$img1 & p_full$left$same == pairs_left$same))
 print(all(p_full$right$img1 == pairs_right$img1 & p_full$right$same == pairs_right$same))
 
-png("outputs/task5/auc_vs_k.png", width = 2000, height = 1200, res = 300)
+png("outputs/task5/auc_vs_k.png", width = 1800, height = 1200, res = 300)
 plot(auc_k$k, auc_k$left, type = "b", pch = 20, col = "purple", log = "x",
      ylim = range(auc_k[, c("left", "right")]),
      xlab = "Number of components kept (log scale)", ylab = "AUC",
-     main = "AUC against number of principal components")
+     main = "(b) AUC by number of components")
 lines(auc_k$k, auc_k$right, type = "b", pch = 20, col = "red")
 abline(v = k90, lty = 2, col = "grey")
 legend("bottomright", legend = c("left-left", "right-right", "90% variance"),
