@@ -17,15 +17,20 @@ Compared the left and right AUCs with the paired DeLong test. The unpaired test 
 The ROC curves and AUCs use all pairs rather than only the test set, because AUC does not depend on a threshold, so nothing is tuned on the data it is measured on. Using all pairs keeps 40 matches per side instead of 20.
 
 ## Task 3 — LLM classifier
-Proposed by Ahsan, 13 November 2026; awaiting group agreement.
+Updated by Ahsan, 25 December 2026; supersedes the initial November sampling proposal.
 
-Prepare a random sample of 70 pairs using seed 6101, containing one matching pair and 69 nonmatching pairs. This approximates the full dataset's match proportion of 40/2641 (1.51%).
+Use a fixed sample of 70 left-side pairs from different years from the shared test set: 20 matching and 50 nonmatching pairs, sampled using seed 6101. Matches were deliberately oversampled because proportional sampling would give only about one match, making sensitivity difficult to assess. Accuracy and precision therefore do not represent performance at the population match rate.
 
-A sample of 20 would contain approximately zero matches. However, one match still gives very uncertain sensitivity. An alternative is 200 pairs with approximately three matches, requiring more LLM queries.
-
-The sample is saved and reused. No LLM responses have been collected.
+All 70 pairs were classified using ChatGPT 6.2 Instant, with a fresh conversation for each pair, neutral filenames and identity labels withheld. The fixed prompt requested comparison of visible facial scale patterns and exactly one word: "same" or "different". The saved sample and completed answers are reused.
 
 ## Task 4 — LLM vs threshold classifiers
+Updated by Ahsan, 25 December 2026.
+
+Compare both classifiers on the same 70 sampled test pairs. Use the left threshold of 0.18 selected using validation data only, with the rule sim > 0.18. Do not tune the threshold on these test pairs.
+
+The LLM produced 14 TP, 46 TN, 4 FP and 6 FN, giving 70% sensitivity, 92% specificity and 81% balanced accuracy. The threshold classifier produced 16 TP, 48 TN, 2 FP and 4 FN, giving 80% sensitivity, 96% specificity and 88% balanced accuracy.
+
+The threshold classifier correctly classified two more matches and two more nonmatches. This small sample, with some shared turtles, is insufficient to establish that it is reliably better more generally. Final scoring and comparison code is included in the Task 3 and Task 4 sections of code/analysis.R.
 
 ## Task 5 — PCA
 
