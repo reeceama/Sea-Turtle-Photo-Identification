@@ -172,10 +172,6 @@ write.csv(
 print(comparison)
 
 
-
-# ----- Task 4. LLM vs threshold classifiers -----
-
-
 # ----- Task 5. PCA -----
 # PCA-reduced pairs code goes here (from code/task5/pca_pairs.R)
 
