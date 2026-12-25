@@ -29,7 +29,20 @@ source("code/analysis.R")
 # ROC curves, AUC and thresholds
 
 # LLM classifier
-We sampled 70 left-side image pairs from different years from the shared test set, comprising 20 matching and 50 nonmatching pairs, using seed 6101. Each pair was presented in a fresh ChatGPT 6.2 Instant conversation using the same prompt, with neutral filenames and identity labels withheld. The LLM correctly identified 14 matches and rejected 46 nonmatches, producing four false positives and six false negatives. Sensitivity was 70%, specificity was 92% and balanced accuracy was 81%. Matches were deliberately oversampled, so accuracy and precision do not represent performance at the population match rate. Estimates remain uncertain because the sample is small and pairs may share turtles. Using the threshold of 0.18 selected on validation data and the rule sim > 0.18, the threshold classifier achieved 80% sensitivity, 96% specificity and 88% balanced accuracy on the same 70 test pairs. It made two false positives and four false negatives, compared with four and six respectively for the LLM. The threshold classifier performed better on this sample.
+
+We sampled 20 matching and 50 nonmatching left-side pairs from different years from the shared test set using seed 6101. We departed from proportional sampling because it would yield only about one match in 70 pairs, making sensitivity difficult to assess. Oversampling matches allowed a more informative comparison, although accuracy and precision do not represent performance at the population match rate.
+
+Each pair was shown in a fresh ChatGPT 6.2 Instant conversation with neutral filenames and identity labels withheld. The fixed prompt was: "These two photographs show the left side of sea turtles in different years. Compare their visible facial scale patterns. Do they show the same individual sea turtle? Reply with exactly one word: same or different."
+
+Both classifiers were evaluated on the same 70 pairs. The threshold classifier used sim > 0.18, with the threshold selected using validation data only.
+
+| Classifier | TP | TN | FP | FN | Sensitivity | Specificity | Balanced accuracy |
+|:-----------|---:|---:|---:|---:|------------:|------------:|------------------:|
+| LLM | 14 | 46 | 4 | 6 | 70% | 92% | 81% |
+| Threshold | 16 | 48 | 2 | 4 | 80% | 96% | 88% |
+
+The threshold classifier performed better on this sample. The LLM may have struggled with changes in lighting, viewing angle or image quality that obscure facial scales; these are possible explanations rather than verified causes. The difference amounts to only two additional matches and two additional nonmatches classified correctly. With 70 pairs and some shared turtles, this is insufficient to conclude that the threshold classifier is reliably better more generally.
+
 # PCA
 
 # Conclusions
