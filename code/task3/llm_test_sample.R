@@ -1,12 +1,4 @@
-split_script <- tempfile(fileext = ".R")
-
-download.file(
-  "https://raw.githubusercontent.com/reeceama/Sea-Turtle-Photo-Identification/19631ed/code/task1/pairs.R",
-  split_script,
-  mode = "wb"
-)
-
-source(split_script)
+source("code/task1/pairs.R")
 
 stopifnot(
   nrow(split_left$test) == 638,
