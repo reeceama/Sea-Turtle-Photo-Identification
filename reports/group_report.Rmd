@@ -47,6 +47,8 @@ The selected thresholds were then applied unchanged to the test data. For left-f
 
 The test results show that accuracy alone can be misleading because the dataset contains substantially more non-matching pairs than matching pairs. Precision was 34.78% for left-facing pairs and 42.50% for right-facing pairs, demonstrating the importance of considering other performance measures alongside accuracy.
 
+Although precision is relatively low, the selected threshold maintains high specificity, reducing the number of non-matching pairs incorrectly identified as potential matches. Since these flagged pairs can be checked manually, the classifier can be used to identify potential matches for further review rather than making final identifications automatically.
+
 # LLM classifier
 
 # PCA
