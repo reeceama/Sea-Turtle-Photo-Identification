@@ -43,7 +43,7 @@ Both classifiers were evaluated on the same 70 pairs. The threshold classifier u
 
 Table: LLM and threshold classifier (T = 0.18) results on the same 70 left test pairs.
 
-The threshold classifier performed better on this sample. The LLM may have struggled with changes in lighting, viewing angle or image quality that obscure facial scales; these are possible explanations rather than verified causes. The difference amounts to only two additional matches and two additional nonmatches classified correctly. With 70 pairs and some shared turtles, this is insufficient to conclude that the threshold classifier is reliably better more generally.
+The threshold classifier performed better on this sample. The LLM may have struggled with changes in lighting, viewing angle or image quality that obscure facial scales; these are possible explanations rather than verified causes. The difference amounts to only two additional matches and two additional nonmatches classified correctly. With only 20 matching pairs available in the test set and some shared turtles, this is insufficient to conclude that the threshold classifier is reliably better more generally.
 
 # PCA
 
