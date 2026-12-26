@@ -1,0 +1,2 @@
+"threshold","TP","FP","TN","FN","sensitivity","specificity","accuracy","precision"
+0.18,17,23,595,3,0.85,0.962783171521036,0.959247648902821,0.425
