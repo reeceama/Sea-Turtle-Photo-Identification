@@ -16,7 +16,7 @@ knitr::opts_knit$set(root.dir = "..")
 knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
 ```
 
-```{r analysis}
+```{r analysis, include = FALSE}
 source("code/analysis.R")
 ```
 
