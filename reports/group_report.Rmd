@@ -6,7 +6,7 @@ output:
   pdf_document:
     number_sections: true
 fontsize: 11pt
-geometry: margin=2cm
+geometry: "a4paper, margin=2cm"
 ---
 
 <!-- Four pages maximum, including figures, tables and captions. -->
