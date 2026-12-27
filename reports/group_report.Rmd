@@ -28,8 +28,30 @@ source("code/analysis.R")
 
 # ROC curves, AUC and thresholds
 
+Figure \ref{fig:roc} shows the ROC curves for the two classifiers. Each curve traces sensitivity against the false positive rate as the threshold T varies, and the area under it (AUC) summarises performance in one number, from 0.5 for random guessing to 1 for a perfect classifier. Both curves rise steeply near the top-left corner, so both classifiers are very good: the AUC is 0.977 for left-left pairs and 0.954 for right-right pairs. The curves cross: the right side is slightly higher at very low false positive rates, but the left side reaches 100% sensitivity sooner, at a false positive rate of about 0.17.
+
+```{r roc, fig.cap = "ROC curves for the left-left and right-right classifiers, with their AUCs.", out.width = "40%", fig.align = "center"}
+knitr::include_graphics("outputs/task2/roc_curves.png")
+```
+
+To judge whether this difference is real, we used the DeLong method, which estimates the standard error of an AUC from the data and gives both confidence intervals and a test of whether two AUCs differ. The 95% confidence intervals are 0.963–0.990 (left) and 0.906–1 (right); the right interval is about three times wider. These intervals treat every pair as independent, but each photo appears in about 66 pairs, so they are probably somewhat too narrow. Every left pair has a right "twin" with the same two turtles and the same two sessions, so both classifiers are scored on the same 2,641 turtle-pairs and we used the paired version of the test. The difference in AUC is 0.023 (95% CI -0.023 to 0.069, p = 0.33), so it is not statistically significant.
+
+As a check, we repeated this on the test set from the validation/test split (20 matches per side). The AUCs were 0.972 (left) and 0.925 (right): the same pattern, with wider intervals. The left-left classifier therefore has the higher AUC, but with only 40 matching pairs per side the data cannot show that it is genuinely better.
+
+The hardest pairs suggest why the two sides differ. Turtles t610 and G18-04 are among the lowest-similarity matches on both sides, so some of the difficulty belongs to particular turtles or photo sessions rather than to the side of the face. On the right, the two hardest matches (SM19-53 and t610) have similarity of about 0, no more alike than two different turtles, and these two pairs alone pull the right AUC down and widen its interval. On the left, one photo of t610 is both in the hardest match and in the most similar non-match (similarity 0.54, with turtle G16-43), so a single unusual photo can cause errors in both directions. More generally, the most similar non-matches score well above the hardest matches, so no single threshold can separate all pairs; the choice of threshold is discussed next.
+
 # LLM classifier
 
 # PCA
+
+We applied principal component analysis (PCA) to the 160 × 1,536 feature matrix (all images, both sides together), with the features centred but not scaled. With 160 images, this gives at most 159 components that carry variance. The variance is spread out: the first component explains under 5%, and 91 components are needed to explain 90%, more than half of the 159 (Figure \ref{fig:pca}a). In terms of variance, therefore, the 1,536 features do not compress much.
+
+To see how much of this is needed for matching, we rebuilt the left-left and right-right pairs from the first k principal component scores and recomputed the AUC for k = 1 to 20 and then every 5 components up to 150, plus k = 91 and 159  (Figure \ref{fig:pca}b). The AUC rises steeply up to about 10 components and then levels off. By about 20 components it is within about 0.01 of the AUC on the original features on both sides (0.974 against 0.977 on the left, 0.944 against 0.954 on the right). The left side stays above the right at almost every k, as in Section 4.
+
+```{r pca, fig.cap = "PCA of the MegaDescriptor features. (a) Cumulative proportion of variance; the dashed lines mark the 91 components needed for 90\\%. (b) AUC against the number of components kept (log scale), for each side.", out.width = "49%", fig.show = "hold", fig.align = "center"}
+knitr::include_graphics(c("outputs/task5/cumulative_variance.png", "outputs/task5/auc_vs_k.png"))
+```
+
+The dimension can therefore be reduced substantially: from 1,536 features to about 20 components, a reduction of about 99%, with almost no loss of performance. The 90% variance rule is far too cautious here. About 20 components keep only 48% of the variance, so much of the variance in the features does not help to tell turtles apart. Two smaller points: with all 159 components the right AUC is 0.949 rather than 0.954, because PCA centres the features and centring changes cosine similarity slightly (the left AUC is unchanged at 0.977); and the small ups and downs in the curve, of about ±0.005, are random variation from having only 40 matching pairs per side.
 
 # Conclusions
